@@ -1,88 +1,98 @@
-/**
+﻿/**
  * Navbar.jsx
- * What: The site-wide top navigation bar.
- * Why:  Gives users consistent, accessible navigation on every page.
- *       Collapses into a mobile hamburger menu on small screens.
- * Where: src/components/layout/Navbar.jsx
+ * Layout: logo left · links centered · auth buttons right
+ * Sticky with blur-backdrop on scroll.
  */
 
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Menu, X, ChevronDown } from "lucide-react";
 
-// Navigation link definitions
-const navLinks = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
+const NAV_LINKS = [
+  { label: "Home",        path: "/" },
+  { label: "About",       path: "/about" },
   {
-    label: 'Programmes',
-    path: '/programmes',
+    label: "Programmes",
+    path:  "/programmes",
     children: [
-      { label: 'Internship Programmes', path: '/programmes' },
-      { label: 'Summer Training', path: '/summer-training' },
+      { label: "Internship Programmes", path: "/programmes" },
+      { label: "Summer Training",       path: "/summer-training" },
     ],
   },
-  { label: 'Career Development', path: '/career-development' },
-  { label: 'Workshops', path: '/workshops' },
-  { label: 'College Partnerships', path: '/college-partnerships' },
-  { label: 'Contact', path: '/contact' },
+  { label: "Career",      path: "/career-development" },
+  { label: "Workshops",   path: "/workshops" },
+  { label: "Partnerships",path: "/college-partnerships" },
+  { label: "Contact",     path: "/contact" },
 ];
 
-function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(null); // stores the label of open dropdown
+export default function Navbar() {
+  const [mobileOpen,   setMobileOpen]   = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(null);
 
-  const toggleMobile = () => setMobileOpen((prev) => !prev);
-  const closeMobile  = () => setMobileOpen(false);
-
-  const toggleDropdown = (label) =>
-    setDropdownOpen((prev) => (prev === label ? null : label));
+  const closeMobile  = ()      => setMobileOpen(false);
+  const toggleDropdown = (lbl) => setDropdownOpen((p) => (p === lbl ? null : lbl));
 
   return (
-    <header className="bg-white border-b border-neutral-200 sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link
-            to="/"
-            onClick={closeMobile}
-            className="flex items-center gap-2 text-blue-700 font-semibold text-lg tracking-tight"
-          >
-            <span className="inline-flex items-center justify-center w-8 h-8 bg-blue-700 text-white rounded-md text-sm font-bold">
-              GM
-            </span>
-            Grow More
-          </Link>
+    <header
+      className="sticky top-0 z-50 border-b"
+      style={{
+        background:    "rgba(14,14,22,0.82)",
+        backdropFilter:"blur(14px)",
+        borderColor:   "var(--border)",
+      }}
+    >
+      <div className="section-container">
+        <div className="flex items-center h-16">
 
-          {/* Desktop nav links */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) =>
+          {/* ── Logo — left column ── */}
+          <div className="flex-1 min-w-0 flex items-center">
+            <Link
+              to="/"
+              onClick={closeMobile}
+              className="inline-flex items-center gap-2.5 font-heading font-semibold text-white text-sm"
+            >
+              <span
+                className="flex items-center justify-center w-8 h-8 rounded-lg text-white text-xs font-bold"
+                style={{ background: "var(--primary)" }}
+              >
+                GM
+              </span>
+              Grow More
+            </Link>
+          </div>
+
+          {/* ── Nav links — center column ── */}
+          <nav className="hidden md:flex items-center gap-0.5 flex-1 justify-center">
+            {NAV_LINKS.map((link) =>
               link.children ? (
-                // Dropdown menu item
                 <div key={link.label} className="relative">
                   <button
                     onClick={() => toggleDropdown(link.label)}
-                    className="flex items-center gap-1 px-3 py-2 text-sm text-neutral-600 hover:text-blue-700 rounded-md hover:bg-neutral-50 transition-colors"
+                    className="flex items-center gap-1 px-3 py-2 text-sm rounded-lg transition-colors"
+                    style={{ color: dropdownOpen === link.label ? "var(--accent)" : "var(--text-muted)" }}
+                    onMouseEnter={(e) => { if (dropdownOpen !== link.label) e.currentTarget.style.color = "var(--text)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = dropdownOpen === link.label ? "var(--accent)" : "var(--text-muted)"; }}
                   >
                     {link.label}
                     <ChevronDown
-                      size={14}
-                      className={`transition-transform duration-200 ${dropdownOpen === link.label ? 'rotate-180' : ''}`}
+                      size={13}
+                      className={`transition-transform duration-200 ${dropdownOpen === link.label ? "rotate-180" : ""}`}
                     />
                   </button>
 
                   {dropdownOpen === link.label && (
-                    <div className="absolute top-full left-0 mt-1 w-52 bg-white border border-neutral-200 rounded-md shadow-md py-1 z-50">
+                    <div
+                      className="absolute top-full left-0 mt-2 w-52 rounded-[14px] border py-1.5 shadow-2xl"
+                      style={{ background: "#1A1A2E", borderColor: "var(--border)" }}
+                    >
                       {link.children.map((child) => (
                         <NavLink
                           key={child.path}
                           to={child.path}
-                          onClick={() => setDropdownOpen(null)}
+                          onClick={() => { setDropdownOpen(null); closeMobile(); }}
                           className={({ isActive }) =>
-                            `block px-4 py-2 text-sm transition-colors ${
-                              isActive
-                                ? 'text-blue-700 bg-blue-50'
-                                : 'text-neutral-700 hover:text-blue-700 hover:bg-neutral-50'
+                            `block px-4 py-2.5 text-sm transition-colors ${
+                              isActive ? "text-brand-accent" : "text-brand-muted hover:text-white"
                             }`
                           }
                         >
@@ -97,10 +107,8 @@ function Navbar() {
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
-                    `px-3 py-2 text-sm rounded-md transition-colors ${
-                      isActive
-                        ? 'text-blue-700 font-medium'
-                        : 'text-neutral-600 hover:text-blue-700 hover:bg-neutral-50'
+                    `px-3 py-2 text-sm rounded-lg transition-colors ${
+                      isActive ? "text-brand-accent" : "text-brand-muted hover:text-white"
                     }`
                   }
                 >
@@ -110,56 +118,53 @@ function Navbar() {
             )}
           </nav>
 
-          {/* Desktop CTA buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link to="/login" className="btn-secondary text-sm px-4 py-2">
-              Log In
-            </Link>
-            <Link to="/register" className="btn-primary text-sm px-4 py-2">
-              Register
-            </Link>
+          {/* ── Auth buttons — right column ── */}
+          <div className="hidden md:flex items-center gap-3 flex-1 justify-end">
+            <Link to="/login"    className="btn-ghost text-sm">Log in</Link>
+            <Link to="/register" className="btn-primary text-sm px-4 py-2">Get Started</Link>
           </div>
 
-          {/* Mobile hamburger */}
+          {/* ── Mobile hamburger ── */}
           <button
-            onClick={toggleMobile}
-            className="md:hidden p-2 text-neutral-600 hover:text-blue-700 rounded-md hover:bg-neutral-50 transition-colors"
-            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((p) => !p)}
+            className="md:hidden p-2 rounded-lg transition-colors text-brand-muted hover:text-white ml-auto"
+            aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
+      {/* ── Mobile menu ── */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-neutral-200 bg-white">
-          <nav className="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1">
-            {navLinks.map((link) =>
+        <div
+          className="md:hidden border-t"
+          style={{ background: "rgba(14,14,22,0.98)", borderColor: "var(--border)" }}
+        >
+          <nav className="section-container py-4 flex flex-col gap-1">
+            {NAV_LINKS.map((link) =>
               link.children ? (
                 <div key={link.label}>
                   <button
                     onClick={() => toggleDropdown(link.label)}
-                    className="flex items-center justify-between w-full px-3 py-2.5 text-sm text-neutral-700 hover:text-blue-700 rounded-md hover:bg-neutral-50 transition-colors"
+                    className="flex items-center justify-between w-full px-3 py-2.5 text-sm rounded-lg transition-colors text-brand-muted hover:text-white"
                   >
                     {link.label}
                     <ChevronDown
-                      size={14}
-                      className={`transition-transform ${dropdownOpen === link.label ? 'rotate-180' : ''}`}
+                      size={13}
+                      className={`transition-transform ${dropdownOpen === link.label ? "rotate-180" : ""}`}
                     />
                   </button>
                   {dropdownOpen === link.label && (
-                    <div className="pl-4 flex flex-col gap-1 mt-1">
+                    <div className="pl-4 mt-1 flex flex-col gap-0.5">
                       {link.children.map((child) => (
                         <NavLink
                           key={child.path}
                           to={child.path}
                           onClick={closeMobile}
                           className={({ isActive }) =>
-                            `block px-3 py-2 text-sm rounded-md transition-colors ${
-                              isActive
-                                ? 'text-blue-700 bg-blue-50 font-medium'
-                                : 'text-neutral-600 hover:text-blue-700 hover:bg-neutral-50'
+                            `block px-3 py-2.5 text-sm rounded-lg transition-colors ${
+                              isActive ? "text-brand-accent" : "text-brand-muted hover:text-white"
                             }`
                           }
                         >
@@ -175,10 +180,8 @@ function Navbar() {
                   to={link.path}
                   onClick={closeMobile}
                   className={({ isActive }) =>
-                    `block px-3 py-2.5 text-sm rounded-md transition-colors ${
-                      isActive
-                        ? 'text-blue-700 bg-blue-50 font-medium'
-                        : 'text-neutral-700 hover:text-blue-700 hover:bg-neutral-50'
+                    `block px-3 py-2.5 text-sm rounded-lg transition-colors ${
+                      isActive ? "text-brand-accent" : "text-brand-muted hover:text-white"
                     }`
                   }
                 >
@@ -186,11 +189,9 @@ function Navbar() {
                 </NavLink>
               )
             )}
-
-            {/* Mobile auth buttons */}
-            <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-neutral-200">
-              <Link to="/login"    onClick={closeMobile} className="btn-secondary w-full">Log In</Link>
-              <Link to="/register" onClick={closeMobile} className="btn-primary  w-full">Register</Link>
+            <div className="flex flex-col gap-2 mt-4 pt-4 border-t" style={{ borderColor: "var(--border)" }}>
+              <Link to="/login"    onClick={closeMobile} className="btn-secondary w-full justify-center">Log in</Link>
+              <Link to="/register" onClick={closeMobile} className="btn-primary  w-full justify-center">Get Started</Link>
             </div>
           </nav>
         </div>
@@ -198,5 +199,3 @@ function Navbar() {
     </header>
   );
 }
-
-export default Navbar;

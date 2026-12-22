@@ -1,49 +1,48 @@
-/**
- * FAQAccordion.jsx
- * What: Collapsible question-answer accordion component.
- * Why:  Used on the FAQ page and the Home page FAQ section to present
- *       Q&A in an accessible, space-efficient way.
- * Where: src/components/common/FAQAccordion.jsx
- * Props:
- *   - items {Array} — array of { id, question, answer } objects
+﻿/**
+ * FAQAccordion.jsx — dark expandable Q&A accordion.
+ * Props: items [{id, question, answer}]
  */
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-
-function FAQAccordion({ items }) {
-  // Track which item is currently open (null = all closed)
+export default function FAQAccordion({ items }) {
   const [openId, setOpenId] = useState(null);
 
-  const toggle = (id) => setOpenId((prev) => (prev === id ? null : id));
-
   return (
-    <div className="divide-y divide-neutral-200 border border-neutral-200 rounded-lg overflow-hidden">
+    <div
+      className="rounded-[16px] overflow-hidden border"
+      style={{ borderColor: "var(--border)" }}
+    >
       {items.map((item) => {
         const isOpen = openId === item.id;
-
         return (
-          <div key={item.id}>
+          <div
+            key={item.id}
+            style={{ borderBottom: "1px solid var(--border)" }}
+            className="last:border-b-0"
+          >
             <button
-              onClick={() => toggle(item.id)}
-              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-neutral-50 transition-colors"
+              onClick={() => setOpenId(isOpen ? null : item.id)}
+              className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left transition-colors"
+              style={{ background: isOpen ? "rgba(123,108,246,0.06)" : "var(--surface)" }}
+              onMouseEnter={(e) => { if (!isOpen) e.currentTarget.style.background = "rgba(255,255,255,0.03)"; }}
+              onMouseLeave={(e) => { if (!isOpen) e.currentTarget.style.background = "var(--surface)"; }}
               aria-expanded={isOpen}
             >
-              <span className="text-sm font-medium text-neutral-800">
-                {item.question}
-              </span>
+              <span className="text-sm font-medium text-white">{item.question}</span>
               <ChevronDown
-                size={16}
-                className={`shrink-0 text-neutral-400 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180' : ''
-                }`}
+                size={15}
+                className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                style={{ color: isOpen ? "var(--accent)" : "var(--text-muted)" }}
               />
             </button>
 
-            {/* Answer panel */}
             {isOpen && (
-              <div className="px-5 pb-5 pt-1">
-                <p className="text-sm text-neutral-600 leading-relaxed">
+              <div
+                className="px-5 pb-5 pt-1"
+                style={{ background: "rgba(123,108,246,0.04)" }}
+              >
+                <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
                   {item.answer}
                 </p>
               </div>
@@ -54,5 +53,3 @@ function FAQAccordion({ items }) {
     </div>
   );
 }
-
-export default FAQAccordion;

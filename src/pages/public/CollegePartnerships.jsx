@@ -1,114 +1,72 @@
-/**
- * CollegePartnerships.jsx
- * Where: src/pages/public/CollegePartnerships.jsx
- */
+﻿import { CheckCircle, Building2, Users, Award, MessageSquare } from "lucide-react";
+import PageHeader    from "../../components/common/PageHeader";
+import SectionHeading from "../../components/common/SectionHeading";
+import ContactForm    from "../../components/common/ContactForm";
 
-import { CheckCircle, Building2, Users, Award, MessageSquare } from 'lucide-react';
-import PageHeader    from '../../components/common/PageHeader';
-import SectionHeading from '../../components/common/SectionHeading';
-import ContactForm    from '../../components/common/ContactForm';
-
-const extraFields = [
-  { name: 'institution', label: 'Institution Name', required: true, placeholder: 'Your college or university name' },
-  { name: 'designation', label: 'Your Designation', required: false, placeholder: 'e.g. Training & Placement Officer' },
+const EXTRA_FIELDS = [
+  { name: "institution", label: "Institution Name", required: true,  placeholder: "Your college or university name" },
+  { name: "designation", label: "Your Designation", required: false, placeholder: "e.g. Training & Placement Officer" },
 ];
 
-function CollegePartnerships() {
+export default function CollegePartnerships() {
   return (
     <>
-      <PageHeader
-        title="College Partnerships"
-        subtitle="Partner with Grow More to bring structured training, workshops, and career development support to your students."
-        breadcrumb="College Partnerships"
-      />
+      <PageHeader title="College Partnerships" subtitle="Partner with Grow More to bring structured training, workshops, and career development support to your students." breadcrumb="College Partnerships" />
 
-      {/* Intro */}
-      <section className="section-padding bg-white">
+      <section className="section-padding" style={{ background: "var(--bg)" }}>
         <div className="section-container">
           <div className="max-w-2xl">
-            <SectionHeading
-              title="Why Partner with Grow More?"
-              subtitle="Grow More works directly with colleges and universities to extend practical learning opportunities to their students."
-            />
-            <p className="text-sm text-neutral-600 leading-relaxed mb-4">
-              Many students do not have access to structured industry-relevant training within
-              their academic schedule. By partnering with Grow More, your institution can
-              provide students with organised programmes, expert-led workshops, and career
-              development support that complements their coursework.
+            <SectionHeading title="Why Partner with Grow More?" subtitle="Grow More works directly with colleges and universities to extend practical learning opportunities to their students." />
+            <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-muted)" }}>
+              Many students do not have access to structured industry-relevant training within their academic schedule. By partnering with Grow More, your institution can provide students with organised programmes and expert-led workshops.
             </p>
-            <p className="text-sm text-neutral-600 leading-relaxed">
-              Partnerships are flexible — we can work with your institution to design a
-              programme that fits your calendar, student profile, and goals.
+            <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              Partnerships are flexible — we work with your institution to design a programme that fits your calendar and student profile.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="section-padding bg-neutral-50">
+      <section className="section-padding" style={{ background: "var(--surface)" }}>
         <div className="section-container">
           <SectionHeading title="Benefits for Your Institution" centered />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { icon: Building2,      title: 'Structured Student Training',    desc: 'Provide students with organised training programmes on current, in-demand skills.' },
-              { icon: Users,          title: 'Expert-Led Workshops',           desc: 'Bring focused workshops on topics like resume writing, Git, cloud computing, and more to your campus.' },
-              { icon: Award,          title: 'Verifiable Certificates',        desc: 'Students completing programmes receive verifiable digital certificates they can share with employers.' },
-              { icon: MessageSquare,  title: 'Career Readiness Support',       desc: 'Access to interview preparation and career development resources for your final-year and graduating students.' },
-              { icon: CheckCircle,    title: 'Flexible Collaboration',         desc: 'Programme formats and schedules are discussed and agreed upon to fit your institution\'s requirements.' },
-              { icon: Users,          title: 'Mentor Network',                 desc: 'Students work with mentors who have direct industry experience relevant to their chosen field.' },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-white border border-neutral-200 rounded-lg p-6">
-                <span className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50 mb-4">
-                  <Icon size={20} className="text-blue-700" />
-                </span>
-                <h3 className="text-sm font-semibold text-neutral-800 mb-2">{title}</h3>
-                <p className="text-sm text-neutral-500 leading-relaxed">{desc}</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[[Building2,"Structured Student Training","Provide students with organised training programmes on current, in-demand skills."],[Users,"Expert-Led Workshops","Bring focused workshops on topics like resume writing, Git, cloud computing, and more."],[Award,"Verifiable Certificates","Students completing programmes receive verifiable digital certificates."],[MessageSquare,"Career Readiness Support","Access to interview preparation and career development resources for your students."],[CheckCircle,"Flexible Collaboration","Programme formats and schedules are agreed upon to fit your institution's requirements."],[Users,"Mentor Network","Students work with mentors who have direct industry experience relevant to their field."]].map(([Icon, title, desc]) => (
+              <div key={title} className="card">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style={{ background: "rgba(85,65,248,0.15)" }}>
+                  <Icon size={19} style={{ color: "var(--accent)" }} />
+                </div>
+                <h3 className="font-heading font-semibold text-white text-sm mb-2">{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="section-padding bg-white">
+      <section className="section-padding" style={{ background: "var(--bg)" }}>
         <div className="section-container">
           <SectionHeading title="How the Collaboration Process Works" centered />
-          <div className="grid sm:grid-cols-4 gap-6">
-            {[
-              { step: '01', title: 'Send an Enquiry',      desc: 'Fill out the partnership enquiry form below with details about your institution.' },
-              { step: '02', title: 'Initial Discussion',   desc: 'Our team will reach out to understand your requirements and student profile.' },
-              { step: '03', title: 'Customise the Plan',   desc: 'We work together to design a programme or workshop schedule that fits your institution.' },
-              { step: '04', title: 'Begin Collaboration',  desc: 'Training sessions are scheduled, students are enrolled, and the programme begins.' },
-            ].map(({ step, title, desc }) => (
-              <div key={step} className="border border-neutral-200 rounded-lg p-5">
-                <span className="text-4xl font-bold text-neutral-100 block mb-3">{step}</span>
-                <h3 className="text-sm font-semibold text-neutral-800 mb-2">{title}</h3>
-                <p className="text-sm text-neutral-500 leading-relaxed">{desc}</p>
+          <div className="grid sm:grid-cols-4 gap-5">
+            {[["01","Send an Enquiry","Fill out the partnership enquiry form below with details about your institution."],["02","Initial Discussion","Our team will reach out to understand your requirements and student profile."],["03","Customise the Plan","We work together to design a programme that fits your institution."],["04","Begin Collaboration","Training sessions are scheduled, students are enrolled, and the programme begins."]].map(([step, title, desc]) => (
+              <div key={step} className="card">
+                <span className="font-heading font-bold text-5xl block mb-4 leading-none select-none" style={{ color: "rgba(123,108,246,0.15)" }}>{step}</span>
+                <h3 className="font-heading font-semibold text-white text-sm mb-2">{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Enquiry form */}
-      <section className="section-padding bg-neutral-50">
+      <section className="section-padding" style={{ background: "var(--surface)" }}>
         <div className="section-container">
           <div className="max-w-xl mx-auto">
-            <SectionHeading
-              title="Partnership Enquiry"
-              subtitle="Complete the form below and our team will get back to you within 2 working days."
-              centered
-            />
-            <ContactForm
-              fields={extraFields}
-              submitLabel="Send Partnership Enquiry"
-              successNote="Thank you for your interest in partnering with Grow More. Our team will reach out to you within 2 working days to discuss next steps."
-            />
+            <SectionHeading title="Partnership Enquiry" subtitle="Complete the form and our team will get back to you within 2 working days." centered />
+            <ContactForm fields={EXTRA_FIELDS} submitLabel="Send Partnership Enquiry" successNote="Thank you for your interest. Our team will reach out within 2 working days to discuss next steps." />
           </div>
         </div>
       </section>
     </>
   );
 }
-
-export default CollegePartnerships;

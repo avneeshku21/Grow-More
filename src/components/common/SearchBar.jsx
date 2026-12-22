@@ -1,22 +1,15 @@
-/**
- * SearchBar.jsx
- * What: Controlled search input with a search icon button.
- * Why:  Reused on the Programmes page and anywhere search is needed.
- * Where: src/components/common/SearchBar.jsx
- * Props:
- *   - value       {string}   — current search text (controlled)
- *   - onChange    {function} — called when input changes
- *   - placeholder {string}   — input placeholder text
+﻿/**
+ * SearchBar.jsx — dark search input with icon.
  */
+import { Search } from "lucide-react";
 
-import { Search } from 'lucide-react';
-
-function SearchBar({ value, onChange, placeholder = 'Search...' }) {
+export default function SearchBar({ value, onChange, placeholder = "Search..." }) {
   return (
     <div className="relative w-full">
       <Search
-        size={16}
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
+        size={15}
+        className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+        style={{ color: "var(--text-muted)" }}
       />
       <input
         type="text"
@@ -28,5 +21,3 @@ function SearchBar({ value, onChange, placeholder = 'Search...' }) {
     </div>
   );
 }
-
-export default SearchBar;

@@ -1,28 +1,25 @@
-/**
+﻿/**
  * SectionHeading.jsx
- * What: Reusable section title + subtitle block.
- * Why:  Keeps heading styles consistent across all pages
- *       without repeating the same markup.
- * Where: src/components/common/SectionHeading.jsx
- * Props:
- *   - title   {string}  — main heading text (required)
- *   - subtitle{string}  — supporting description (optional)
- *   - centered{boolean} — center-align text (default: false)
+ * Props: title, subtitle, centered
+ * Large headings use --accent; body uses --text-muted.
  */
-
-function SectionHeading({ title, subtitle, centered = false }) {
+export default function SectionHeading({ title, subtitle, centered = false }) {
   return (
-    <div className={`mb-10 ${centered ? 'text-center' : ''}`}>
-      <h2 className="text-2xl sm:text-3xl font-semibold text-neutral-800 tracking-tight">
+    <div className={`mb-10 ${centered ? "text-center" : ""}`}>
+      <h2
+        className="font-heading font-semibold text-3xl sm:text-4xl tracking-tight leading-tight mb-3"
+        style={{ color: "var(--accent)" }}
+      >
         {title}
       </h2>
       {subtitle && (
-        <p className={`mt-3 text-neutral-500 text-base leading-relaxed max-w-2xl ${centered ? 'mx-auto' : ''}`}>
+        <p
+          className={`text-base leading-relaxed max-w-2xl ${centered ? "mx-auto" : ""}`}
+          style={{ color: "var(--text-muted)" }}
+        >
           {subtitle}
         </p>
       )}
     </div>
   );
 }
-
-export default SectionHeading;

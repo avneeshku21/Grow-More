@@ -1,26 +1,31 @@
-/**
- * CategoryFilter.jsx
- * What: Row of filter buttons for categories.
- * Why:  Used on the Programmes page to let users filter by category.
- * Where: src/components/common/CategoryFilter.jsx
- * Props:
- *   - categories  {Array}    — list of category strings
- *   - active      {string}   — currently selected category
- *   - onSelect    {function} — called with the selected category string
+﻿/**
+ * CategoryFilter.jsx — dark pill filter row.
  */
-
-function CategoryFilter({ categories, active, onSelect }) {
+export default function CategoryFilter({ categories, active, onSelect }) {
   return (
     <div className="flex flex-wrap gap-2">
       {categories.map((cat) => (
         <button
           key={cat}
           onClick={() => onSelect(cat)}
-          className={`px-3.5 py-1.5 text-sm rounded-full border transition-colors duration-150 ${
+          className="px-4 py-1.5 text-sm rounded-full border transition-all duration-150"
+          style={
             active === cat
-              ? 'bg-blue-700 text-white border-blue-700'
-              : 'bg-white text-neutral-600 border-neutral-300 hover:border-blue-400 hover:text-blue-700'
-          }`}
+              ? { background: "var(--primary)", borderColor: "var(--primary)", color: "#fff" }
+              : { background: "transparent", borderColor: "var(--border)", color: "var(--text-muted)" }
+          }
+          onMouseEnter={(e) => {
+            if (active !== cat) {
+              e.currentTarget.style.borderColor = "var(--accent)";
+              e.currentTarget.style.color       = "var(--accent)";
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (active !== cat) {
+              e.currentTarget.style.borderColor = "var(--border)";
+              e.currentTarget.style.color       = "var(--text-muted)";
+            }
+          }}
         >
           {cat}
         </button>
@@ -28,5 +33,3 @@ function CategoryFilter({ categories, active, onSelect }) {
     </div>
   );
 }
-
-export default CategoryFilter;

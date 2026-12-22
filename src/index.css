@@ -1,12 +1,35 @@
-﻿/* Import Inter font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+﻿/* ── Fonts ─────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
 
-/* Tailwind CSS directives */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Base styles */
+/* ── Design Tokens ──────────────────────────────────────────────────────── */
+:root {
+  --bg:             #0E0E16;
+  --surface:        #161622;
+  --border:         rgba(255, 255, 255, 0.08);
+  --primary:        #5541F8;
+  --accent:         #7B6CF6;
+  --text:           #FFFFFF;
+  --text-muted:     #A0A0AC;
+
+  /* Hero and final-CTA background only */
+  --gradient-hero: linear-gradient(
+    180deg,
+    #413085 0%,
+    #1F1548 20%,
+    #0E062D 55%,
+    #1A1043 80%,
+    #352578 100%
+  );
+
+  /* Small "New" / version badge only */
+  --gradient-badge: linear-gradient(90deg, #F64289, #F07D5A, #E8B52A);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -14,45 +37,120 @@
 
   body {
     font-family: 'Inter', system-ui, sans-serif;
-    color: #1f2937;
-    background-color: #ffffff;
+    background-color: var(--bg);
+    color: var(--text);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  * {
+  /* Poppins for every heading level */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  *, ::before, ::after {
     box-sizing: border-box;
   }
+
+  /* Thin dark scrollbar */
+  ::-webkit-scrollbar              { width: 5px; }
+  ::-webkit-scrollbar-track        { background: var(--bg); }
+  ::-webkit-scrollbar-thumb        { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover  { background: rgba(255,255,255,0.18); }
 }
 
-/* Reusable component classes */
+/* ── Component Classes ──────────────────────────────────────────────────── */
 @layer components {
+
   /* Primary button */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-5 py-2.5 bg-blue-700 text-white text-sm font-medium rounded-md hover:bg-blue-800 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           text-sm font-medium text-white rounded-lg
+           transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98];
+    background: var(--primary);
+    focus-visible-ring-color: var(--primary);
+    focus-visible-ring-offset-color: var(--bg);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #6b59ff;
+    box-shadow: 0 0 24px rgba(85, 65, 248, 0.45);
   }
 
   /* Secondary / outlined button */
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-5 py-2.5 border border-blue-700 text-blue-700 text-sm font-medium rounded-md hover:bg-blue-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           text-sm font-medium text-white rounded-lg border
+           transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           active:scale-[0.98];
+    border-color: var(--border);
+    background: transparent;
+    focus-visible-ring-color: var(--accent);
+    focus-visible-ring-offset-color: var(--bg);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
-  /* Ghost button */
+  /* Ghost text button */
   .btn-ghost {
-    @apply inline-flex items-center justify-center px-5 py-2.5 text-neutral-700 text-sm font-medium rounded-md hover:bg-neutral-100 transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           text-sm font-medium transition-colors duration-200;
+    color: var(--text-muted);
   }
+  .btn-ghost:hover { color: var(--text); }
 
   /* Form input */
   .input-field {
-    @apply w-full px-3.5 py-2.5 border border-neutral-300 rounded-md text-sm text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200;
+    @apply w-full px-4 py-3 text-sm rounded-lg border transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-primary/40 focus:border-brand-primary/50;
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
   }
+  .input-field::placeholder { color: var(--text-muted); }
 
-  /* Section container */
+  /* Section container — 1200px max */
   .section-container {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-container mx-auto px-4 sm:px-6 lg:px-8;
   }
 
-  /* Section padding */
+  /* Section vertical padding: 96px desktop, 56px mobile */
   .section-padding {
-    @apply py-16 lg:py-20;
+    @apply py-14 lg:py-24;
+  }
+
+  /* Surface card */
+  .card {
+    @apply rounded-[16px] border p-6 transition-all duration-200;
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Gradient "New" badge — dark text */
+  .badge-gradient {
+    @apply px-3 py-0.5 rounded-full text-xs font-semibold;
+    background: var(--gradient-badge);
+    color: #0E062D;
+  }
+
+  /* Section divider line */
+  .divider {
+    border-color: var(--border);
+  }
+}
+
+/* ── Accessibility: reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
   }
 }
