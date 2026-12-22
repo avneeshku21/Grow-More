@@ -1,8 +1,12 @@
 ﻿/**
  * Home.jsx — dark SaaS landing page.
- * Sections: Hero -> Features -> Programmes -> Process -> FAQ -> CTA
+ * Hero: Hyperspeed Three.js background + GSAP SplitText entrance animation.
  */
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import Hyperspeed from "../../components/ui/Hyperspeed";
 import {
   ArrowRight, CheckCircle, BookOpen, Briefcase, Users,
   Award, Lightbulb, MessageSquare, Layers, Zap,
@@ -13,7 +17,10 @@ import ProgrammeCard  from "../../components/common/ProgrammeCard";
 import { faqs }       from "../../data/faq";
 import { programmes } from "../../data/programmes";
 
-/* Product UI Mockup */
+// Register SplitText once at module level
+gsap.registerPlugin(SplitText);
+
+/* ── Product UI Mockup ──────────────────────────────────────────────── */
 function HeroMockup() {
   const cards = [
     { title: "Full Stack Web Dev", clr: "#5541F8" },
@@ -54,7 +61,7 @@ function HeroMockup() {
           ))}
         </div>
         <div className="mt-4 rounded-xl p-4 flex items-center gap-4" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}>
-          {["Programmes","Categories","Duration"].map((label) => (
+          {["Programmes", "Categories", "Duration"].map((label) => (
             <div key={label} className="flex-1 text-center">
               <div className="h-5 w-10 rounded mx-auto mb-1" style={{ background: "var(--accent)" + "44" }} />
               <div className="h-2.5 w-16 rounded mx-auto"    style={{ background: "rgba(255,255,255,0.08)" }} />
@@ -66,36 +73,167 @@ function HeroMockup() {
   );
 }
 
-/* Hero */
+/* ── Hero — Hyperspeed background + GSAP SplitText entrance ─────────── */
 function HeroSection() {
+  const badgeRef   = useRef(null);
+  const headingRef = useRef(null);
+  const subtextRef = useRef(null);
+  const buttonsRef = useRef(null);
+  const mockupRef  = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let splitHeading, splitSubtext, tl;
+
+    function runAnimation() {
+      splitHeading && splitHeading.revert();
+      splitSubtext  && splitSubtext.revert();
+      tl && tl.kill();
+
+      splitHeading = SplitText.create(headingRef.current, { type: "chars,words" });
+      splitSubtext  = SplitText.create(subtextRef.current,  { type: "words" });
+
+      tl = gsap.timeline();
+
+      tl.from(badgeRef.current, { y: 24, opacity: 0, duration: 0.5, ease: "back" });
+
+      // Heading chars — mirrors demo's #chars button
+      tl.from(splitHeading.chars, {
+        x: 150, opacity: 0, duration: 0.7, ease: "power4", stagger: 0.03,
+      }, "-=0.25");
+
+      // Subtext words — mirrors demo's #words button
+      tl.from(splitSubtext.words, {
+        y: -60, opacity: 0, rotation: "random(-25, 25)", duration: 0.65, ease: "back", stagger: 0.08,
+      }, "-=0.45");
+
+      if (buttonsRef.current) {
+        tl.from(Array.from(buttonsRef.current.children), {
+          y: 18, opacity: 0, duration: 0.45, stagger: 0.1, ease: "power3",
+        }, "-=0.35");
+      }
+
+      if (mockupRef.current) {
+        tl.from(mockupRef.current, { y: 50, opacity: 0, duration: 0.9, ease: "power3" }, "-=0.4");
+      }
+    }
+
+    runAnimation();
+    window.addEventListener("resize", runAnimation);
+
+    return () => {
+      window.removeEventListener("resize", runAnimation);
+      splitHeading && splitHeading.revert();
+      splitSubtext  && splitSubtext.revert();
+      tl && tl.kill();
+    };
+  }, []);
+
   return (
-    <section className="pt-20 pb-24 text-center relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 40% at 50% 10%, rgba(85,65,248,0.25) 0%, transparent 70%)" }} />
-      <div className="section-container relative z-10">
+    <section
+      className="pt-20 pb-24 text-center relative overflow-hidden"
+      style={{ background: "#0A0916", minHeight: "90vh" }}
+    >
+      {/* ── Hyperspeed Three.js background ── */}
+      <div className="absolute inset-0" style={{ zIndex: 0 }}>
+        <Hyperspeed
+          curve="winding"
+          curvature={0.9}
+          speed={0.9}
+          boost={3}
+          fov={90}
+          boostFov={130}
+          lanes={3}
+          roadWidth={10}
+          medianWidth={2}
+          density={28}
+          trailLength={1.1}
+          lightSize={0.9}
+          poles={16}
+          dust={70}
+          glow={0.75}
+          reflections={0.45}
+          roadOpacity={0.08}
+          steer={0.3}
+          tailColors={["#5541F8", "#7B6CF6", "#3D2FC9"]}
+          headColors={["#7B6CF6", "#5541F8", "#2D1FA3"]}
+          poleColors={["#7B6CF6"]}
+          interactive={true}
+          theme="dark"
+        />
+      </div>
+
+      {/* ── Gradient overlay — keeps text readable ── */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          zIndex: 1,
+          background: [
+            "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(14,6,45,0.55) 0%, transparent 65%)",
+            "linear-gradient(to bottom, rgba(10,9,22,0.6) 0%, rgba(10,9,22,0.3) 45%, rgba(10,9,22,0.75) 100%)",
+          ].join(", "),
+        }}
+      />
+
+      {/* ── Page content ── */}
+      <div className="section-container relative" style={{ zIndex: 2 }}>
+        {/* Badge */}
         <div className="flex justify-center mb-6">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium border" style={{ background: "rgba(85,65,248,0.15)", borderColor: "rgba(123,108,246,0.3)", color: "var(--accent)" }}>
-            <Zap size={11} /> Education &amp; Career Development Platform
+          <span
+            ref={badgeRef}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium border"
+            style={{
+              background:  "rgba(85,65,248,0.18)",
+              borderColor: "rgba(123,108,246,0.35)",
+              color:       "var(--accent)",
+            }}
+          >
+            <Zap size={11} />
+            Education &amp; Career Development Platform
           </span>
         </div>
-        <h1 className="font-heading font-bold text-5xl sm:text-6xl leading-tight tracking-tight mb-5 max-w-3xl mx-auto text-white">
+
+        {/* H1 — SplitText splits this into chars */}
+        <h1
+          ref={headingRef}
+          className="font-heading font-bold text-5xl sm:text-6xl leading-tight tracking-tight mb-5 max-w-3xl mx-auto text-white"
+          style={{ perspective: "500px" }}
+        >
           Build the Skills{" "}
           <span style={{ color: "var(--accent)" }}>Employers</span>{" "}
           Actually Want
         </h1>
-        <p className="text-lg max-w-xl mx-auto mb-9" style={{ color: "var(--text-muted)" }}>
+
+        {/* Subtext — SplitText splits this into words */}
+        <p
+          ref={subtextRef}
+          className="text-lg max-w-xl mx-auto mb-9"
+          style={{ color: "var(--text-muted)" }}
+        >
           Structured internship programmes, real project experience, and verifiable certificates.
         </p>
-        <div className="flex flex-wrap gap-3 justify-center mb-16">
-          <Link to="/programmes" className="btn-primary px-6 py-3 text-sm">Explore Programmes <ArrowRight size={15} /></Link>
-          <Link to="/about"      className="btn-secondary px-6 py-3 text-sm">Learn About Us</Link>
+
+        {/* CTA */}
+        <div ref={buttonsRef} className="flex flex-wrap gap-3 justify-center mb-16">
+          <Link to="/programmes" className="btn-primary px-6 py-3 text-sm">
+            Explore Programmes <ArrowRight size={15} />
+          </Link>
+          <Link to="/about" className="btn-secondary px-6 py-3 text-sm">
+            Learn About Us
+          </Link>
         </div>
-        <HeroMockup />
+
+        {/* Product mockup */}
+        <div ref={mockupRef}>
+          <HeroMockup />
+        </div>
       </div>
     </section>
   );
 }
 
-/* Features: 2 cards + 1 wide */
+/* ── Features (2-card top + 1 wide bottom) ──────────────────────────── */
 function FeaturesSection() {
   return (
     <section className="section-padding" style={{ background: "var(--bg)" }}>
@@ -103,8 +241,8 @@ function FeaturesSection() {
         <SectionHeading title="Everything you need to grow" subtitle="From structured learning to career support — one platform for the full journey." centered />
         <div className="grid sm:grid-cols-2 gap-5 mb-5">
           {[
-            { icon: BookOpen, title: "Structured Curriculum", desc: "Every programme follows a week-by-week plan with clear objectives, guided exercises, and scheduled mentor sessions.", points: ["Defined weekly milestones","Mentor-reviewed assignments","Portfolio-ready project outcome"] },
-            { icon: Briefcase,title: "Real Project Experience",desc: "You build something real — not toy exercises. Each programme ends with an industry-relevant project for your portfolio.",points: ["Hands-on project from day one","Code reviews and design feedback","Shareable project portfolio"] },
+            { icon: BookOpen,  title: "Structured Curriculum",  desc: "Every programme follows a week-by-week plan with clear objectives, guided exercises, and scheduled mentor sessions.", points: ["Defined weekly milestones","Mentor-reviewed assignments","Portfolio-ready project outcome"] },
+            { icon: Briefcase, title: "Real Project Experience", desc: "You build something real — not toy exercises. Each programme ends with an industry-relevant project for your portfolio.", points: ["Hands-on project from day one","Code reviews and design feedback","Shareable project portfolio"] },
           ].map(({ icon: Icon, title, desc, points }) => (
             <div key={title} className="card flex flex-col gap-4">
               <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: "rgba(85,65,248,0.15)" }}>
@@ -146,7 +284,7 @@ function FeaturesSection() {
   );
 }
 
-/* Programmes */
+/* ── Programmes Preview ─────────────────────────────────────────────── */
 function ProgrammesSection() {
   return (
     <section className="section-padding" style={{ background: "var(--surface)" }}>
@@ -163,7 +301,7 @@ function ProgrammesSection() {
   );
 }
 
-/* Process */
+/* ── Learning Process ───────────────────────────────────────────────── */
 function ProcessSection() {
   const steps = [
     { n: "01", title: "Apply",   desc: "Register and choose the programme that fits your interests and goals." },
@@ -189,7 +327,7 @@ function ProcessSection() {
   );
 }
 
-/* FAQ — two-column */
+/* ── FAQ — two-column accordion ─────────────────────────────────────── */
 function FAQSection() {
   const half = Math.ceil(faqs.length / 2);
   return (
@@ -208,7 +346,7 @@ function FAQSection() {
   );
 }
 
-/* Final CTA */
+/* ── Final CTA (gradient) ───────────────────────────────────────────── */
 function CTASection() {
   return (
     <section className="py-24 text-center relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
@@ -229,6 +367,7 @@ function CTASection() {
   );
 }
 
+/* ── Page ───────────────────────────────────────────────────────────── */
 export default function Home() {
   return (
     <>
