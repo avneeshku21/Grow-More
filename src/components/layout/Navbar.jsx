@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, ChevronDown } from "lucide-react";
+import PoliciesDropdown from "./PoliciesDropdown";
 
 const NAV_LINKS = [
   { label: "Home",        path: "/" },
@@ -22,6 +23,7 @@ const NAV_LINKS = [
   { label: "Career",      path: "/career-development" },
   { label: "Workshops",   path: "/workshops" },
   { label: "Partnerships",path: "/college-partnerships" },
+  { label: "Policies & Guidelines", type: "policies" },
   { label: "Contact",     path: "/contact" },
 ];
 
@@ -64,7 +66,28 @@ export default function Navbar() {
           {/* ── Nav links — center column ── */}
           <nav className="hidden md:flex items-center gap-0.5 flex-1 justify-center">
             {NAV_LINKS.map((link) =>
-              link.children ? (
+              link.type === "policies" ? (
+                /* ── Policies & Guidelines dropdown ── */
+                <div key={link.label} className="relative">
+                  <button
+                    onClick={() => toggleDropdown(link.label)}
+                    className="flex items-center gap-1 px-3 py-2 text-sm rounded-lg transition-colors"
+                    style={{ color: dropdownOpen === link.label ? "var(--accent)" : "var(--text-muted)" }}
+                    onMouseEnter={(e) => { if (dropdownOpen !== link.label) e.currentTarget.style.color = "var(--text)"; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = dropdownOpen === link.label ? "var(--accent)" : "var(--text-muted)"; }}
+                  >
+                    {link.label}
+                    <ChevronDown
+                      size={13}
+                      className={`transition-transform duration-200 ${dropdownOpen === link.label ? "rotate-180" : ""}`}
+                    />
+                  </button>
+
+                  {dropdownOpen === link.label && (
+                    <PoliciesDropdown onClose={() => setDropdownOpen(null)} />
+                  )}
+                </div>
+              ) : link.children ? (
                 <div key={link.label} className="relative">
                   <button
                     onClick={() => toggleDropdown(link.label)}
@@ -143,7 +166,27 @@ export default function Navbar() {
         >
           <nav className="section-container py-4 flex flex-col gap-1">
             {NAV_LINKS.map((link) =>
-              link.children ? (
+              link.type === "policies" ? (
+                /* ── Mobile: Policies & Guidelines inline accordion ── */
+                <div key={link.label}>
+                  <button
+                    onClick={() => toggleDropdown(link.label)}
+                    className="flex items-center justify-between w-full px-3 py-2.5 text-sm rounded-lg transition-colors text-brand-muted hover:text-white"
+                  >
+                    {link.label}
+                    <ChevronDown
+                      size={13}
+                      className={`transition-transform ${dropdownOpen === link.label ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {dropdownOpen === link.label && (
+                    <div className="mt-1">
+                      {/* Render the policies dropdown inline — close on outside click disabled in mobile */}
+                      <PoliciesDropdown onClose={() => setDropdownOpen(null)} mobile />
+                    </div>
+                  )}
+                </div>
+              ) : link.children ? (
                 <div key={link.label}>
                   <button
                     onClick={() => toggleDropdown(link.label)}

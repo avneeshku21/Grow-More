@@ -14,6 +14,7 @@ import {
 import SectionHeading from "../../components/common/SectionHeading";
 import FAQAccordion   from "../../components/common/FAQAccordion";
 import ProgrammeCard  from "../../components/common/ProgrammeCard";
+import VisionMissionSection from "../../components/common/VisionMissionSection";
 import { faqs }       from "../../data/faq";
 import { programmes } from "../../data/programmes";
 
@@ -373,6 +374,7 @@ export default function Home() {
     <>
       <HeroSection />
       <FeaturesSection />
+      <VisionMissionSection />
       <ProgrammesSection />
       <ProcessSection />
       <FAQSection />
